@@ -1,2 +1,2 @@
-# my-we-pay
-https://my-we-pay.netlify.app/
+# WE PAY
+https://My-we-pay.netlify.app/

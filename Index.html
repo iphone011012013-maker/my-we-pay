@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>WE Pay — محفظتك الإلكترونية | Mahmoud_AboElfadl</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Meta Tags for SEO & Social Sharing -->
+    <meta property="og:site_name" content="WE Pay - Mahmoud AboElfadl" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:title" content="WE Pay — إدارة أموالك بسهولة 💜">
+    <meta property="og:description" content="إدارة محفظة WE Pay: تحويل، سحب، إيداع، وخدمات WE. واجهة متطورة من تصميم Mahmoud AboElfadl.">
+    <meta name="theme-color" content="#5a287d" />
+    <meta name="author" content="Mahmoud_AboElfadl">
+
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* WE Brand Colors */
+            --primary-color: #5a287d; /* WE Purple */
+            --primary-dark: #3a1555;
+            --primary-gradient: linear-gradient(135deg, #7c4dff, #5a287d);
+            --accent-color: #ffffff;
+            --bg-color: #f8f9fa;
+            --text-color: #333;
+            --card-bg: #ffffff;
+            --secondary-text: #666;
+            
+            /* Fawry Colors for consistency in modal */
+            --fawry-yellow: #ffc107;
+            --fawry-blue: #005eb8;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--primary-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding-top: 60px;
+            overflow-x: hidden;
+            /* Simple background pattern */
+            background-image: radial-gradient(circle at 10% 20%, rgba(255,255,255,0.1) 0%, transparent 20%);
+        }
+
+        /* Top Status Bar */
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(90, 40, 125, 0.95); /* WE Purple transparent */
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            z-index: 2000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .status-info {
+            display: flex;
+            align-items: center;
+            font-size: 0.9em;
+            font-weight: 600;
+        }
+        .status-info span { margin: 0 6px; font-variant-numeric: tabular-nums; }
+        .status-info .time { font-weight: 800; font-size: 1.2em; letter-spacing: 0.5px; }
+
+        /* Profile Icon */
+        .profile-btn {
+            background-color: rgba(255,255,255,0.15);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .profile-btn:hover { background-color: rgba(255,255,255,0.3); transform: translateY(-2px); }
+        .profile-btn i { color: white; font-size: 1.2em; }
+
+        /* Branding Header inside Container */
+        .brand-header {
+            text-align: center;
+            margin-bottom: 25px;
+            color: var(--primary-color);
+            animation: fadeIn 0.8s ease;
+        }
+        .brand-header h1 {
+            margin: 0;
+            font-size: 1.8em;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+        .brand-header span {
+            font-size: 0.9em;
+            color: var(--secondary-text);
+            font-weight: 600;
+        }
+
+        /* Main Container */
+        .container {
+            background-color: var(--bg-color);
+            border-radius: 30px 30px 0 0;
+            padding: 30px 20px;
+            width: 100%;
+            max-width: 500px;
+            min-height: calc(100vh - 60px);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.3);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            animation: slideUp 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+            padding-bottom: 60px;
+        }
+        @media (min-width: 481px) {
+            .container {
+                width: 95%;
+                border-radius: 30px;
+                min-height: auto;
+                margin-bottom: 40px;
+                margin-top: 20px;
+            }
+        }
+
+        /* Grid Layout for Menu */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+        }
+
+        /* Menu Items */
+        .menu-item {
+            background-color: white;
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 20px;
+            padding: 20px 15px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 140px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+            color: var(--text-color);
+            text-decoration: none;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(90, 40, 125, 0.05);
+            overflow: hidden;
+        }
+        .menu-item:active { transform: scale(0.96); }
+        .menu-item:hover { 
+            border-color: rgba(90, 40, 125, 0.3); 
+            transform: translateY(-5px); 
+            box-shadow: 0 10px 25px rgba(90, 40, 125, 0.15);
+        }
+
+        /* Decorative shine effect on hover */
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            transition: 0.5s;
+        }
+        .menu-item:hover::before { left: 100%; }
+
+        /* Icon Circle */
+        .menu-item .icon-wrapper {
+            width: 55px;
+            height: 55px;
+            background: var(--bg-color);
+            border-radius: 18px; /* Softer square */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            transition: transform 0.3s, background 0.3s;
+            color: var(--primary-color);
+            font-size: 1.6em;
+        }
+
+        /* Hover State for Icon */
+        .menu-item:hover .icon-wrapper { 
+            background: var(--primary-gradient); 
+            color: white;
+            transform: scale(1.1) rotate(-5deg);
+            box-shadow: 0 5px 15px rgba(90, 40, 125, 0.3);
+        }
+
+        /* Text Styling */
+        .menu-item .title {
+            font-weight: 800;
+            font-size: 1.1em;
+            margin-bottom: 5px;
+            display: block;
+        }
+        .menu-item .subtitle {
+            font-size: 0.75em;
+            color: #888;
+            font-weight: 600;
+            line-height: 1.4;
+            max-width: 90%;
+        }
+
+        /* Full Width Items */
+        .full-width { grid-column: 1 / -1; flex-direction: row; justify-content: flex-start; text-align: right; min-height: 100px; padding-right: 25px; }
+        .full-width .icon-wrapper { margin-bottom: 0; margin-left: 20px; }
+        .full-width .text-content { display: flex; flex-direction: column; align-items: flex-start; }
+
+        /* Special Items */
+        .fawry-special {
+            background: linear-gradient(135deg, #fff, #fffbf0);
+            border-color: #ffe082;
+        }
+        .fawry-special .icon-wrapper { color: var(--fawry-blue); background: rgba(255, 193, 7, 0.2); }
+        .fawry-special:hover .icon-wrapper { background: var(--fawry-yellow); color: var(--fawry-blue); }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 3000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.6);
+            align-items: flex-end;
+            justify-content: center;
+            backdrop-filter: blur(5px);
+        }
+        @media (min-width: 481px) { .modal { align-items: center; } }
+
+        .modal-content {
+            background-color: white;
+            width: 100%;
+            max-width: 450px;
+            padding: 25px;
+            border-radius: 25px 25px 0 0;
+            text-align: right;
+            box-shadow: 0 -10px 40px rgba(0,0,0,0.3);
+            animation: slideUpModal 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        @media (min-width: 481px) { .modal-content { border-radius: 25px; animation: popIn 0.3s; } }
+
+        /* Fawry Modal Branding & Table */
+        .fawry-header {
+            background: var(--fawry-blue);
+            color: white;
+            margin: -25px -25px 20px -25px;
+            padding: 20px;
+            text-align: center;
+            border-radius: 25px 25px 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border-bottom: 4px solid var(--fawry-yellow);
+        }
+        .fawry-header h3 { margin: 0; font-size: 1.3em; font-weight: 800; }
+        .fawry-logo-circle {
+            width: 40px;
+            height: 40px;
+            background: var(--fawry-yellow);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--fawry-blue);
+            font-size: 1.2em;
+        }
+
+        .codes-table-container {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 20px;
+        }
+        .codes-table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+        .codes-table th { background: #f1f1f1; color: #444; padding: 12px 8px; border-bottom: 2px solid #ddd; }
+        .codes-table td { padding: 12px 8px; text-align: center; border-bottom: 1px solid #f0f0f0; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+        
+        .row-we { background-color: rgba(90, 40, 125, 0.05); }
+        .row-we td:first-child { color: var(--primary-color); }
+
+        .btn-close {
+            background: #eee; color: #333; border: none; width: 100%; padding: 15px;
+            border-radius: 15px; font-weight: 700; cursor: pointer; font-size: 1em;
+            transition: background 0.2s;
+        }
+        .btn-close:hover { background: #e0e0e0; }
+
+        @keyframes slideUp { from { transform: translateY(60px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+        @keyframes slideUpModal { from { transform: translateY(100%); } to { transform: translateY(0); } }
+        @keyframes popIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="status-info">
+            <span id="battery-status">%--</span>
+            <span id="current-time" class="time">--:--</span>
+        </div>
+        
+        <a href="https://my.te.eg/echannel/#/login" class="profile-btn" title="الملف الشخصي">
+            <i class="fas fa-user"></i>
+        </a>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <div class="brand-header">
+            <h1>We Pay</h1>
+            <span>إنجز معاملاتك المالية في ثواني</span>
+        </div>
+
+        <div class="menu-grid">
+            
+            <!-- 1. Account Management -->
+            <a href="tel:*7*1%23" class="menu-item full-width">
+                <div class="icon-wrapper">
+                    <i class="fas fa-wallet"></i>
+                </div>
+                <div class="text-content">
+                    <span class="title">إدارة الحساب</span>
+                    <span class="subtitle">تفعيل، استعلام عن الرصيد، وتغيير الرقم السري</span>
+                </div>
+            </a>
+
+            <!-- 2. Transfer Money -->
+            <a href="tel:*7*2%23" class="menu-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-exchange-alt"></i>
+                </div>
+                <span class="title">تحويل أموال</span>
+                <span class="subtitle">لأي محفظة في مصر</span>
+            </a>
+
+            <!-- 3. WE Services -->
+            <a href="tel:*7*3%23" class="menu-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-mobile-screen-button"></i>
+                </div>
+                <span class="title">خدمات WE</span>
+                <span class="subtitle">موبايل، إنترنت، وأرضي</span>
+            </a>
+
+            <!-- 4. Payments -->
+            <a href="tel:*7*4%23" class="menu-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-file-invoice-dollar"></i>
+                </div>
+                <span class="title">المدفوعات</span>
+                <span class="subtitle">تبرعات، مياه، كهرباء، غاز</span>
+            </a>
+
+            <!-- 5. Withdraw -->
+            <a href="tel:*7*5%23" class="menu-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <span class="title">سحب أموال</span>
+                <span class="subtitle">فروع WE، فوري، ATM، تجار</span>
+            </a>
+
+            <!-- 6. Deposit -->
+            <a href="tel:*7*6%23" class="menu-item">
+                <div class="icon-wrapper">
+                    <i class="fas fa-hand-holding-dollar"></i>
+                </div>
+                <span class="title">إيداع أموال</span>
+                <span class="subtitle">شحن المحفظة من الفروع أو ATM</span>
+            </a>
+
+            <!-- 7. Extra: Fawry Codes (Useful Utility) -->
+            <a href="#" class="menu-item fawry-special full-width" onclick="openFawryModal(event)">
+                <div class="icon-wrapper"><i class="fas fa-cash-register"></i></div>
+                <div class="text-content">
+                    <span class="title">أكواد ماكينات فوري</span>
+                    <span class="subtitle">أكواد الخدمة للسحب والإيداع عبر الماكينات</span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+    <!-- FAWRY CODES MODAL -->
+    <div id="fawryModal" class="modal">
+        <div class="modal-content">
+            <div class="fawry-header">
+                <div class="fawry-logo-circle"><i class="fas fa-star"></i></div>
+                <h3>أكواد الخدمة (فوري)</h3>
+            </div>
+            
+            <div class="codes-table-container">
+                <table class="codes-table">
+                    <thead>
+                        <tr>
+                            <th>الخدمة</th>
+                            <th>كود السحب</th>
+                            <th>كود الإيداع</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr class="row-we">
+                            <td><strong>WE Pay</strong></td>
+                            <td>44250</td>
+                            <td>44240</td>
+                        </tr>
+                        <tr>
+                            <td>فودافون كاش</td>
+                            <td>207</td>
+                            <td>204</td>
+                        </tr>
+                        <tr>
+                            <td>أورنج كاش</td>
+                            <td>357</td>
+                            <td>353</td>
+                        </tr>
+                        <tr>
+                            <td>اتصالات كاش</td>
+                            <td>4432</td>
+                            <td>4430</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <p style="font-size:0.85em; color:#777; text-align:center; margin-bottom:15px;">
+                * يرجى إعطاء التاجر كود الخدمة لتنفيذ العملية على الماكينة.
+            </p>
+
+            <button class="btn-close" onclick="closeModal('fawryModal')">إغلاق</button>
+        </div>
+    </div>
+
+    <script>
+        // --- Clock & Battery ---
+        function updateStatus() {
+            const now = new Date();
+            document.getElementById('current-time').innerText = now.toLocaleTimeString('ar-EG', {hour: '2-digit', minute:'2-digit'});
+        }
+        setInterval(updateStatus, 1000);
+        updateStatus();
+
+        if('getBattery' in navigator) navigator.getBattery().then(b => {
+            document.getElementById('battery-status').innerText = `%${Math.round(b.level * 100)}`;
+        });
+
+        // --- Modals Logic ---
+        function openFawryModal(e) {
+            e.preventDefault();
+            document.getElementById('fawryModal').style.display = 'flex';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
+
